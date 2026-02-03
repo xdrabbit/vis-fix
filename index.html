@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisFix | Visual Repair Assistant</title>
+  <meta name="description" content="Identify and fix anything with a single photo. No more boring YouTube tutorials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <div class="logo">Vis<span>Fix</span></div>
+      <div class="subtitle">Visual Intelligence for Repairs</div>
+    </header>
+
+    <main id="main-content">
+      <!-- Landing State -->
+      <section id="landing" class="view">
+        <div class="hero">
+          <h1>Fix Anything. <br><span>Instantly.</span></h1>
+          <p>Snap a photo of the problem. We'll identify the part and give you step-by-step instructions.</p>
+        </div>
+
+        <div class="upload-zone" id="drop-zone">
+          <input type="file" id="file-input" accept="image/*,video/*" hidden />
+          <div class="upload-card" id="upload-trigger">
+            <div class="icon-pulse">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </div>
+            <h3>Upload or Take Photo</h3>
+            <p>Drag & drop or tap to scan</p>
+          </div>
+
+          <div class="description-container">
+            <textarea id="repair-desc"
+              placeholder="What part is this? Any details on what's broken? (e.g. 'Stuck door lock')"></textarea>
+          </div>
+        </div>
+
+        <div class="features">
+          <div class="feat">
+            <span class="feat-icon">⚡</span>
+            <h4>Skip the Search</h4>
+            <p>No more searching through 20-minute videos.</p>
+          </div>
+          <div class="feat">
+            <span class="feat-icon">🛠️</span>
+            <h4>Parts List</h4>
+            <p>We'll tell you exactly what tools you need.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading/Analyzing State -->
+      <section id="analyzing" class="view hidden">
+        <div class="analysis-container">
+          <div class="preview-box">
+            <img id="upload-preview" src="" alt="Preview" />
+            <div class="scan-line"></div>
+          </div>
+          <div class="analysis-status">
+            <h2 id="status-text">Identifying component...</h2>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-bar-fill"></div>
+            </div>
+            <ul class="analysis-steps">
+              <li id="step-1" class="pending">Analyzing visual patterns</li>
+              <li id="step-2" class="pending">Sourcing repair manuals</li>
+              <li id="step-3" class="pending">Generating custom guide</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results State -->
+      <section id="results" class="view hidden">
+        <div class="results-header">
+          <button id="back-btn" class="icon-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <h2 id="result-title">Alternator Replacement</h2>
+        </div>
+
+        <div class="result-summary">
+          <div class="badge-row">
+            <span class="badge diff-medium">Intermediate</span>
+            <span class="badge time-est">45-60 mins</span>
+          </div>
+          <div class="tools-card">
+            <h4>Required Tools</h4>
+            <ul id="tools-list">
+              <li>10mm Socket Wrench</li>
+              <li>Flathead Screwdriver</li>
+              <li>Work Gloves</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="steps-container" id="steps-list">
+          <!-- Steps injected here -->
+        </div>
+
+        <div class="cta-row">
+          <button class="primary-btn" onclick="window.location.reload()">New Repair</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 VisFix AI. Made for the makers.</p>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
